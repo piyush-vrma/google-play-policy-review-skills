@@ -4,6 +4,30 @@
 
 ---
 
+## [2026-12-15] Policy Sync — December 9, 2026 Developer Program announcement, Product Requirements
+Sources checked:
+- https://support.google.com/googleplay/android-developer/announcements/13412212 (Announcements: December 9, 2026 is the only one newer than October 29, 2026)
+- https://support.google.com/googleplay/android-developer/answer/19029379 (Developer Program announcement: December 9, 2026)
+- https://support.google.com/googleplay/android-developer/topic/18850941 (Product Requirements topic)
+- https://support.google.com/googleplay/android-developer/answer/18852573 (Memory usage and DEX code optimization)
+- https://support.google.com/googleplay/android-developer/answer/18948494 (Product Requirements enforcement)
+- https://support.google.com/googleplay/android-developer/answer/17492799 (Technical quality requirements, to be deprecated)
+- https://support.google.com/googleplay/android-developer/answer/17006354 (Deceptive Behavior)
+- https://android-developers.googleblog.com/2026/08/app-broader-memory-limits.html (Android 17 memory limits, 2026-08-19)
+
+### Merged into references/policy-core.md (3 updates) and SKILL.md:
+1. **§5 Content**: Deceptive Behavior now names government seals among the fake documents an app may not generate or help create (3.1 Enabling Dishonest Behavior). The ban on falsely claiming government affiliation (Misleading Claims) is unchanged.
+2. **§10 Technical quality**: memory and DEX are now Product Requirements with a 2027-02-15 deadline. Memory is the daily P90 over a rolling 7 days on Android 16+; games have their own higher table; the Store settings category decides app or game; DEX applies on every form factor; enforcement can go as far as removal; AEP and Level Up eligibility depend on meeting the memory thresholds.
+3. **§9 URLs**: the announcement, the Product Requirements topic, 18852573, 18948494, Deceptive Behavior and the Android memory limits post. 17492799 is marked as being deprecated.
+4. **SKILL.md**: Phase 0 searches for "Developer Program announcement" and "Product Requirements" and reads the announcements list directly; two new 🟠 High checks (Product Requirements, fake documents and government affiliation); the R8 check moves up to High above 10 MB of DEX from 2027-02-15.
+
+### Superseded:
+- "Measured at P90 over a rolling 28 days on Android 13+" in §10 (2026-11-07 entry) is outdated; it is the daily P90 over a rolling 7 days, reported on Android 16+.
+- "They are not removed" in §10 (2026-11-07 entry) is outdated; removal from Google Play is one of the listed enforcement actions.
+- "February 2027" for memory, bitmap and DEX is now the exact date 2027-02-15.
+
+---
+
 ## [2026-11-11] Policy Sync — full Policy Center read, Play Academy collections
 Sources checked:
 - https://play.google/developer-content-policy/ and every policy page it links (about 45, including the Functionality page read in a browser because a plain fetch truncates it)

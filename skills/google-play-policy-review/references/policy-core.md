@@ -216,6 +216,11 @@ All permissions must adhere to the principle of minimum privilege. Declaring unu
 
 ## 5. Content Policy & Intellectual Property {#content-ip}
 
+### [2026-12-15] POLICY UPDATE
+Source: https://support.google.com/googleplay/android-developer/answer/19029379 (Developer Program announcement: December 9, 2026) and https://support.google.com/googleplay/android-developer/answer/17006354 (Deceptive Behavior)
+Change: The Deceptive Behavior policy now names **government seals** among the fake documents an app may not generate or help create, next to identity cards and driver's licences (section 3.1, Enabling Dishonest Behavior). This is about apps that produce or edit documents, for example ID, certificate or letter makers, not about an app's own graphics. A separate rule in the same policy (Misleading Claims) still bans falsely claiming affiliation with a government entity, which covers seals or emblems used in an icon, listing or app to imply official status.
+Effective Date: in force (clarification; the announcement gives no separate date)
+
 ### [2026-11-11] POLICY UPDATE
 Source: https://support.google.com/googleplay/android-developer/answer/9888072, https://support.google.com/googleplay/android-developer/answer/6320428, https://support.google.com/googleplay/android-developer/answer/9898783 and Play Academy "Introduction to Intellectual Property"
 Change: Clarifications; enforcement is unchanged.
@@ -332,7 +337,19 @@ For applications generating text, images, code, or audio via generative AI (Open
 - **Trader status declaration**:
   `https://support.google.com/googleplay/android-developer/answer/17594752`
 - **Technical quality requirements (memory, DEX, zero-tap sign-in)**:
-  `https://support.google.com/googleplay/android-developer/answer/17492799`
+  `https://support.google.com/googleplay/android-developer/answer/17492799` (Google says it will soon be deprecated; memory and DEX details have moved to the Product Requirements pages below)
+- **Developer Program announcement: December 9, 2026**:
+  `https://support.google.com/googleplay/android-developer/answer/19029379`
+- **Product Requirements (topic)**:
+  `https://support.google.com/googleplay/android-developer/topic/18850941`
+- **Product Requirements: memory usage and DEX code optimization**:
+  `https://support.google.com/googleplay/android-developer/answer/18852573`
+- **Product Requirements enforcement**:
+  `https://support.google.com/googleplay/android-developer/answer/18948494`
+- **Deceptive Behavior policy**:
+  `https://support.google.com/googleplay/android-developer/answer/17006354`
+- **Android memory limits (Android 17, platform side)**:
+  `https://android-developers.googleblog.com/2026/08/app-broader-memory-limits.html`
 - **App testing requirements for new personal accounts (12 testers / 14 days)**:
   `https://support.google.com/googleplay/android-developer/answer/14151465`
 - **Policy Center (all policy pages)**:
@@ -356,12 +373,36 @@ For applications generating text, images, code, or audio via generative AI (Open
 
 ## 10. Technical Quality Requirements (Android vitals) {#technical-quality}
 
+### [2026-12-15] POLICY UPDATE
+Source: https://support.google.com/googleplay/android-developer/answer/19029379 (Developer Program announcement: December 9, 2026), https://support.google.com/googleplay/android-developer/answer/18852573 (memory and DEX), https://support.google.com/googleplay/android-developer/answer/18948494 (enforcement) and https://android-developers.googleblog.com/2026/08/app-broader-memory-limits.html
+Change: Memory and DEX are now **Product Requirements**, a new part of the Developer Program, with a fixed deadline. The measurement rules and enforcement differ from the 2026-11-07 entry below.
+- **Deadline**: apps and games must comply by **2027-02-15**. Enforcement starts on that date.
+- **Memory measurement**: the daily 90th percentile (P90) over a **rolling 7 days**, on phones and tablets, reported from devices on **Android 16+**. Every app version with data is evaluated. Anonymous RSS covers the Java or Kotlin heap and native allocations; swap is compressed memory (zRAM). Check it in Play Console under Android vitals > overview > Memory, or through the Play Developer Reporting API.
+- **Tiers with no memory limit**: devices with under 4 GB of physical RAM (total memory below 3200 MB), devices above 16 GB (total memory above 18432 MB), and the cached state. Each tier includes its lowest value, and a device's total memory can be lower than its advertised RAM.
+- **Games have their own, higher memory limits** (P90, Anon RSS + Swap):
+
+  | RAM tier | Foreground | User-perceived service | Background |
+  |---|---|---|---|
+  | 4 GB | 2.25 GB | 2.0 GB | 2.0 GB |
+  | 6 GB | 2.75 GB | 2.5 GB | 2.5 GB |
+  | 8 GB | 3.5 GB | 2.75 GB | 2.75 GB |
+  | 12 GB | 4 GB | 3.2 GB | 3.2 GB |
+  | 16 GB | 5 GB | 3.5 GB | 3.5 GB |
+
+- **App or game** is decided by the category chosen in Store settings. Choosing a category that doesn't match the app's core function to get the game limits violates the Metadata policy.
+- **Bitmap memory**: no limit in the foreground. Apps should release bitmaps when not in the foreground (on `TRIM_MEMORY_UI_HIDDEN`), decode images at display size, use a memory-aware image loader (Coil, Glide), and keep no static references to `Bitmap` or `View` objects.
+- **DEX**: the 25% optimization, shrinking and obfuscation minimum applies on **all form factors** to apps with more than 10 MB of DEX code and games with more than 50 MB. A metric Play can't compute for a build isn't evaluated. R8 is strongly recommended but not mandatory; the R8 Configuration Analyzer helps tune keep rules. CI builds can measure slightly differently from local ones. Local estimate: unzip the release APK or AAB and add up the sizes of the `classes*.dex` files.
+- **Enforcement** (18948494): one or more of Play Console warnings, limited visibility (reachable only by direct link), limited regions (existing users elsewhere stop getting updates), update limits (fewer review submissions for production, listings, open testing and pre-registration), paused acquisitions (no new installs), rejection of a new app or update, and **removal from Google Play**. Google emails the action with steps to fix or appeal.
+- **Programs**: the requirements apply whatever the app's Apps Experience Program or Level Up status. Meeting every memory threshold becomes a condition for keeping that eligibility.
+- **Platform side**: Android 17 also enforces per-app memory limits, starting with Pixel and spreading to devices with 4 GB to 16 GB+ of RAM. An app over its limit is swapped to zRAM (jank) and then killed. These kills show in `ApplicationExitInfo` as `REASON_OTHER` with "MemoryLimiter:AnonSwap" in the description.
+Effective Date: 2027-02-15 (memory, bitmap, DEX)
+
 ### [2026-11-07] POLICY UPDATE
 Source: https://support.google.com/googleplay/android-developer/answer/17492799 and https://developer.android.com/blog/posts/elevating-app-quality-reducing-memory-usage-and-improving-device-migration
-Change: New quality requirements were announced on 2026-08-26. Apps that miss them may lose visibility and publishing capabilities, and lose eligibility for the Apps Experience Program and the Level Up program. They are not removed.
-Effective Date: February 2027 (memory, bitmap, DEX); April 2027 (zero-tap sign-in)
+Change: New quality requirements were announced on 2026-08-26. Apps that miss them may lose visibility and publishing capabilities, and lose eligibility for the Apps Experience Program and the Level Up program. ~~They are not removed.~~ ← OUTDATED as of 2026-12-15, see update above (removal from Google Play is one of the listed enforcement actions)
+Effective Date: ~~February 2027~~ ← OUTDATED as of 2026-12-15, see update above (2027-02-15) (memory, bitmap, DEX); April 2027 (zero-tap sign-in)
 
-**Memory (Anon RSS + Swap), apps:** measured at P90 over a rolling 28 days on Android 13+, phones and tablets only.
+**Memory (Anon RSS + Swap), apps:** measured at P90 ~~over a rolling 28 days on Android 13+~~ ← OUTDATED as of 2026-12-15, see update above (daily P90 over a rolling 7 days, reported on Android 16+), phones and tablets only.
 
 | RAM tier | Foreground | User-perceived service | Background |
 |---|---|---|---|

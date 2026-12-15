@@ -63,7 +63,10 @@ Compute `current_year` and `next_year` dynamically from the current date and sea
 4. Google Play target API level requirements [current_year]
 5. Google Play "high risk behavior" developer account termination [current_year]
 6. Google Play AdMob policy violations banned [current_year]
+7. site:support.google.com/googleplay/android-developer "Developer Program announcement" [current_year]
+8. site:support.google.com/googleplay/android-developer "Product Requirements" [current_year]
 ```
+Also open the announcements list directly (https://support.google.com/googleplay/android-developer/announcements/13412212) and read every entry newer than the last `policy-sync-log.md` entry. Since December 2026 Google titles these posts "Developer Program announcement" instead of "Policy announcement", so keyword searches for "policy" can miss them.
 
 ### 2. Compare & Self-Update:
 - Compare results against `references/policy-core.md`.
@@ -129,6 +132,8 @@ Evaluate each category and classify findings into `Confirmed violation`, `Policy
 - [ ] Missing in-app account deletion flow and web deletion URL when login exists
 - [ ] AdMob initialized before UMP consent flow (IAB TCF compliance in EEA/UK)
 - [ ] Disruptive ads: ads on splash screens, lock screens, or interstitials not closeable in 15s
+- [ ] Product Requirements from 2027-02-15 (`references/policy-core.md` §10): memory (Anon RSS + Swap) or bitmap P90 above the thresholds in Android vitals > Memory, or more than 10 MB of DEX (games: 50 MB) without 25% optimization, shrinking and obfuscation in the App bundle explorer. Measure DEX locally by adding up `classes*.dex` sizes in the release build; memory is `Needs Play Console verification`
+- [ ] Generating or helping create fake documents (IDs, driver's licences, government seals), or implying government affiliation in the icon, listing or app (Deceptive Behavior)
 
 ### 🟡 Medium — Review Delay & Quality Warnings
 - [ ] Unused permissions declared in manifest (violation of minimum privilege)
@@ -144,7 +149,7 @@ Evaluate each category and classify findings into `Confirmed violation`, `Policy
 ### 🟢 Low — Quality & Best Practices
 - [ ] App title over 30 characters or containing promotional text ("Free", "Best", "#1")
 - [ ] API 37 non-adaptive fixed-orientation layouts on displays with `sw > 600dp`
-- [ ] Release build missing R8/ProGuard obfuscation
+- [ ] Release build missing R8/ProGuard obfuscation (becomes 🟠 High from 2027-02-15 when the app has more than 10 MB of DEX, or a game more than 50 MB)
 - [ ] Feature graphic logo or text inside the 15% edge cutoff zone (x < 154 or > 870, y < 75 or > 425 at 1024 × 500)
 - [ ] Promo video in portrait (Play's player is landscape), under 80% app footage, or the app not shown within 10 s
 - [ ] Full description repeating or paraphrasing the short description
