@@ -150,7 +150,8 @@ skills/google-play-policy-review/
 │   ├── framework-guides.md      # Detection markers across all 9 supported frameworks
 │   ├── native-checks.md         # Kotlin/Java manifest merges, runtime permissions, pickers
 │   ├── cross-platform-checks.md # Flutter, React Native, Expo, KMP, MAUI, Unity patterns
-│   └── recovery-appeals.md      # 180-day hard deadline & 5-Pillar Plan of Action generator
+│   ├── recovery-appeals.md      # 180-day hard deadline & 5-Pillar Plan of Action generator
+│   └── store-listing.md         # Title, descriptions, icon, feature graphic, screenshots, video
 └── evals/                       # Automated benchmark test suite & assertions
     ├── eval_metadata.json       # Benchmark configuration & rubrics
     ├── evals.json               # 4 comprehensive test scenarios

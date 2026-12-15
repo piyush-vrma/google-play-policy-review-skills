@@ -84,7 +84,7 @@ pickMedia.launch(PickVisualMediaRequest(ActivityResultContracts.PickVisualMedia.
 
 ## 4. Contacts Picker Implementation (Android 17+ / API 37) {#contacts-picker}
 
-Starting October 28, 2026, apps targeting Android 17+ (API 37+) may not request `READ_CONTACTS` for invite or sharing flows:
+~~Starting October 28, 2026~~ ← OUTDATED as of 2026-10-21; the Play Policy Deadlines page lists January 27, 2027. From that date, apps targeting Android 17+ (API 37+) may not request `READ_CONTACTS` for invite or sharing flows:
 
 ```kotlin
 // 🔴 VIOLATION: Requesting broad READ_CONTACTS permission for sharing

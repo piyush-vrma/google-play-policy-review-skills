@@ -6,11 +6,12 @@ description: >
   Kotlin Multiplatform (KMP), .NET MAUI, Cordova, Ionic, Capacitor, and Unity.
   ALWAYS use this skill when: verifying an app complies with Google Play Developer Program Policies,
   preparing for Play Store submission or update, auditing permissions, AdMob or advertising SDKs,
-  checking Data Safety declarations, reviewing privacy policy requirements, investigating app rejections,
+  checking Data Safety declarations, reviewing privacy policy requirements, checking store listing text
+  and graphics, investigating app rejections,
   warnings, suspensions, or account terminations, recovering from bans, or when the user asks anything like
   "will my app pass Play Store review", "why did Google reject my app", "check my app for policy violations",
   "fix my policy issues", "how do I appeal a Play Console termination", or "is my billing/ad setup compliant".
-  Features an auto-updating policy sync engine supporting current and future policy years (2026, 2027+).
+  Includes a dated policy sync engine for 2026, 2027 and later.
 argument-hint: "[path-to-project]"
 compatibility:
   tools: [read, grep, run_command, search_web]
@@ -44,6 +45,7 @@ Comprehensive policy compliance, multi-framework static audit, safe code remedia
 | "Fix my policy violations" | → Safe Remediation Engine (Phase 3) |
 | "Why was my app removed / account terminated?" | → Recovery & Plan of Action Workflow (Phase 4) |
 | "Is my AdMob / monetization setup compliant?" | → Read `references/ads-monetization.md` |
+| "Check my store listing / screenshots / feature graphic / promo video" | → Read `references/store-listing.md`, then audit the text and asset files |
 | "Update your policy knowledge" | → Self-Update Protocol (Phase 0) |
 
 ---
@@ -61,7 +63,10 @@ Compute `current_year` and `next_year` dynamically from the current date and sea
 4. Google Play target API level requirements [current_year]
 5. Google Play "high risk behavior" developer account termination [current_year]
 6. Google Play AdMob policy violations banned [current_year]
+7. site:support.google.com/googleplay/android-developer "Developer Program announcement" [current_year]
+8. site:support.google.com/googleplay/android-developer "Product Requirements" [current_year]
 ```
+Also open the announcements list directly (https://support.google.com/googleplay/android-developer/announcements/13412212) and read every entry newer than the last `policy-sync-log.md` entry. Since December 2026 Google titles these posts "Developer Program announcement" instead of "Policy announcement", so keyword searches for "policy" can miss them.
 
 ### 2. Compare & Self-Update:
 - Compare results against `references/policy-core.md`.
@@ -96,6 +101,10 @@ Identify the framework from project root markers (see `references/framework-guid
 - [ ] Monetization methods (Play Billing v7+ for digital vs. external gateways for physical)
 - [ ] Presence of advertising SDKs (AdMob, mediation, UMP consent)
 - [ ] In-app Privacy Policy link and account deletion mechanism
+- [ ] Merged release manifest (`app/build/intermediates/merged_manifest/release/.../AndroidManifest.xml`): the real permission set, including `INTERNET` and `AD_ID` added by libraries
+- [ ] Native libraries in the AAB or APK (16 KB page alignment applies even to pure Kotlin apps that pull in a library `.so`)
+- [ ] Store listing text and graphics if they exist in the repo (title, short and full description, icon, feature graphic, screenshots, promo video)
+- [ ] Hosted privacy policy page: fetch it and compare with the repo copy and the in-app link
 
 ---
 
@@ -113,7 +122,7 @@ Evaluate each category and classify findings into `Confirmed violation`, `Policy
 - [ ] Trademark infringement or impersonation in package name, app name, or icon
 
 ### 🟠 High — App Removal & Rejection Risk
-- [ ] `targetSdk` below active rolling 1-year floor (API 35 floor, API 36/37 accepted)
+- [ ] `targetSdk` below active rolling 1-year floor (API 36 floor since 2026-08-31 for phone apps; API 37 accepted)
 - [ ] Data Safety mismatch: SDK data collection (AdMob, Firebase) missing from Play Console
 - [ ] Restricted permissions without justification (SMS/Call Log, `QUERY_ALL_PACKAGES`, `MANAGE_EXTERNAL_STORAGE`)
 - [ ] Broad media access (`READ_MEDIA_IMAGES`) used where system Photo Picker suffices
@@ -123,6 +132,8 @@ Evaluate each category and classify findings into `Confirmed violation`, `Policy
 - [ ] Missing in-app account deletion flow and web deletion URL when login exists
 - [ ] AdMob initialized before UMP consent flow (IAB TCF compliance in EEA/UK)
 - [ ] Disruptive ads: ads on splash screens, lock screens, or interstitials not closeable in 15s
+- [ ] Product Requirements from 2027-02-15 (`references/policy-core.md` §10): memory (Anon RSS + Swap) or bitmap P90 above the thresholds in Android vitals > Memory, or more than 10 MB of DEX (games: 50 MB) without 25% optimization, shrinking and obfuscation in the App bundle explorer. Measure DEX locally by adding up `classes*.dex` sizes in the release build; memory is `Needs Play Console verification`
+- [ ] Generating or helping create fake documents (IDs, driver's licences, government seals), or implying government affiliation in the icon, listing or app (Deceptive Behavior)
 
 ### 🟡 Medium — Review Delay & Quality Warnings
 - [ ] Unused permissions declared in manifest (violation of minimum privilege)
@@ -130,12 +141,19 @@ Evaluate each category and classify findings into `Confirmed violation`, `Policy
 - [ ] Interstitial ad cooldown under 60 seconds or showing on back-button/exit
 - [ ] Subscriptions paywall missing explicit pricing, billing period, or cancel terms
 - [ ] Single WebView wrapper lacking substantive native functionality (Minimum Functionality)
-- [ ] Missing Financial Features Declaration in Play Console (mandatory even if "None")
+- [ ] Missing Health apps declaration (mandatory for every developer, even with no health features)
+- [ ] Missing Financial features declaration for apps with financial features (answer it if Console lists it)
+- [ ] Privacy policy that is a PDF, geofenced, editable, untitled, or names a different entity than the store listing
+- [ ] Store listing claims banned by the Metadata policy: ranking or price words, calls to action, anonymous testimonials, keyword lists (`references/store-listing.md` §1)
 
 ### 🟢 Low — Quality & Best Practices
 - [ ] App title over 30 characters or containing promotional text ("Free", "Best", "#1")
 - [ ] API 37 non-adaptive fixed-orientation layouts on displays with `sw > 600dp`
-- [ ] Release build missing R8/ProGuard obfuscation
+- [ ] Release build missing R8/ProGuard obfuscation (becomes 🟠 High from 2027-02-15 when the app has more than 10 MB of DEX, or a game more than 50 MB)
+- [ ] Feature graphic logo or text inside the 15% edge cutoff zone (x < 154 or > 870, y < 75 or > 425 at 1024 × 500)
+- [ ] Promo video in portrait (Play's player is landscape), under 80% app footage, or the app not shown within 10 s
+- [ ] Full description repeating or paraphrasing the short description
+- [ ] Screenshots fewer than 2 or more than 8 per device type, empty states, or device frames (frames are guidance only)
 
 ---
 
@@ -168,8 +186,10 @@ Generate findings using this exact structure:
 [Repeat for each finding]
 
 ## Play Console Declarations Required
-- [ ] [e.g., Complete Financial Features Declaration under App content]
+- [ ] [e.g., Complete the Health apps declaration under App content]
 - [ ] [e.g., Declare Firebase Analytics device identifiers in Data Safety form]
+
+List every App content form with the answer this app needs: Privacy policy, App access, Ads, Content rating, Target audience, Data safety, Health apps, Financial features (if shown), Government apps, News apps, Advertising ID, plus the account's trader status. `references/policy-core.md` §11 has the table.
 
 ## Compliance Verdict
 **VERDICT:** [READY / NEEDS FIXES / HIGH RISK]
@@ -220,3 +240,6 @@ Starting Jan 28, 2026, appeals submitted after **180 days from termination notic
 | `references/native-checks.md` | Kotlin/Java manifest, permissions, code templates | Native Android code present |
 | `references/cross-platform-checks.md` | Flutter, RN, Expo, KMP, MAUI, Webviews, Unity | Cross-platform code present |
 | `references/recovery-appeals.md` | 180-day appeal window, formal Plan of Action (POA) | App removed or account banned |
+| `references/store-listing.md` | Metadata policy, title, descriptions, icon, feature graphic, screenshots, promo video, release notes | Listing text or assets exist, or before submission |
+
+For the launch process itself (account setup, App content answers, closed testing, production access, release and post-launch), use the `play-console-launch` skill when it is available.

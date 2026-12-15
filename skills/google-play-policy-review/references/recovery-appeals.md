@@ -107,7 +107,7 @@ When an account or app is successfully reinstated, follow this clean-slate check
 - [ ] `targetSdk` meets the active rolling target SDK requirement.
 - [ ] No test ad unit IDs or test device hashes exist in the release artifact.
 - [ ] Privacy policy URL is live, HTTPS, and accessible worldwide.
-- [ ] Financial Features Declaration is filled in Play Console.
+- [ ] Health apps declaration is filled in Play Console (every developer), and the Financial features declaration if the app has financial features or Console lists the form.
 - [ ] Content Rating (IARC) questionnaire is retaken and accurate.
 - [ ] Release AAB is signed with the registered release keystore.
 - [ ] Staged Rollout initiated (recommend starting at 10% to monitor Android Vitals crash rate).
