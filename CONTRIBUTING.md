@@ -21,7 +21,8 @@ skills/
     │   ├── framework-guides.md   # 9-framework detection markers
     │   ├── native-checks.md      # Kotlin/Java manifest & code checks
     │   ├── cross-platform-checks.md # Flutter, React Native, Expo, KMP, etc.
-    │   └── recovery-appeals.md   # 180-day appeal hard window & 5-Pillar POA
+    │   ├── recovery-appeals.md   # 180-day appeal hard window & 5-Pillar POA
+    │   └── store-listing.md      # Listing text, graphics and video rules
     └── evals/                    # Test cases and evaluation harness
         ├── eval_metadata.json
         ├── evals.json
